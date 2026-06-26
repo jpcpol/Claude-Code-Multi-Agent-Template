@@ -2,7 +2,7 @@
 
 A practical template for structuring Claude Code projects with specialized subagents, persistent memory, and lifecycle hooks.
 
-Built from real production use across 10+ projects at [Aural Syncro](https://github.com/auralsyncro). The patterns here emerged from working around a specific problem: **Claude reads too much context on every session start**, which wastes tokens and slows down simple tasks.
+Built from real production use across 10+ projects at [jpcpol](https://github.com/jpcpol). The patterns here emerged from working around a specific problem: **Claude reads too much context on every session start**, which wastes tokens and slows down simple tasks.
 
 ---
 
