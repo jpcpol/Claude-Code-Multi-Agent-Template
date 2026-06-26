@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "Write-Output '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"STARTUP — [Project Name]: Read .claude/MEMORY.md then .claude/memory/session_state.md. CRITICAL: [List frozen files here]. [List refuted hypotheses here so they are not re-pursued].\"}}'",
+            "shell": "powershell",
+            "statusMessage": "Loading project context..."
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "Write-Output '{\"hookSpecificOutput\":{\"hookEventName\":\"PreCompact\",\"additionalContext\":\"WARNING: Context is about to be compressed. BEFORE it happens: (1) List files modified this session. (2) Write down experiment decisions made. (3) Update .claude/memory/session_state.md NOW before losing context.\"}}'",
+            "shell": "powershell",
+            "statusMessage": "Saving state before compression..."
+          }
+        ]
+      }
+    ],
+    "Stop": []
+  }
+}

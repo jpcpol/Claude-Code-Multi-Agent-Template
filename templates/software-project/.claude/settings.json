@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "Write-Output '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"STARTUP — [Project Name]: Read .claude/MEMORY.md (4-line index) then .claude/memory/session_state.md for session context. Do NOT read the full project CLAUDE.md unless you need something specific.\"}}'",
+            "shell": "powershell",
+            "statusMessage": "Loading compact project context..."
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "Write-Output '{\"hookSpecificOutput\":{\"hookEventName\":\"PreCompact\",\"additionalContext\":\"WARNING: Context is about to be compressed. BEFORE it happens: (1) List files modified this session. (2) Write down decisions made. (3) Update .claude/memory/session_state.md with that summary. Do it NOW before losing context.\"}}'",
+            "shell": "powershell",
+            "statusMessage": "Saving state before compression..."
+          }
+        ]
+      }
+    ],
+    "Stop": []
+  }
+}
